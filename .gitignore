@@ -1,0 +1,25 @@
+# Entornos virtuales
+.env/
+venv/
+env/
+ENV/
+
+# Caché de Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Archivos compilados e intermedios de C/C++
+*.o
+*.obj
+*.so
+*.dylib
+*.dll
+*.a
+
+# Entorno de desarrollo / IDEs
+.vscode/
+.idea/
+
+# Variables de entorno y secretos
+*.env
