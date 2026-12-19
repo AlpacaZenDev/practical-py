@@ -17,20 +17,22 @@ class Figure:
 
 
 # Validación de valores ingresados
-def validar_numero(mensaje):
+def validar_numero(message):
     while True:
         try:
-            
-        
+            num = float(input(message))
 
+            if not math.isfinite(num) or num <= 0:
+                print("Error! Ingresa un número positivo y finito.")
+                continue
 
+            return num
 
-# h = float(input("Valor de la altura? "))
-# b = float(input("Valor de la base? "))
+        except ValueError:
+            print("Error! Ingresa un número válido")
 
+h = validar_numero("Altura: ")
+b = validar_numero("Base: ")
+area = Figure(h,b).area()
 
-
-# area = Figure(h, b).area() 
-# print(f'El valor del área es {area}')
-
-
+print(f"El área es {area:.2f} u²")
