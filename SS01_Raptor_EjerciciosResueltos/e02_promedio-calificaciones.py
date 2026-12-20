@@ -9,13 +9,13 @@ Sus calificaciones deben de cumplir las siguientes reglas:
 
 import math
 
-#! Capa Entrada de datos/Validación
+#! Entrada de datos/Validación (Parte de la Lógica de negocio)
 def validar_nota(message):
     while True:
         try:
             nota = float(input(message))
 
-            if not math.isfinite(nota) or nota <= 0 or nota > 10:
+            if not math.isfinite(nota) or nota < 0 or nota > 10:
                 print("Error! Ingresa un número válido.")
                 continue
 
@@ -23,19 +23,20 @@ def validar_nota(message):
 
         except ValueError:
             print("Error! Ingresa un número válido.")
-#! Capa: Lógica de dominio (Cálculo)
+
+#! Lógica de dominio (Cálculo)
 def calcular_promedio(notas):
     return sum(notas)/len(notas)
 
-#! Capa: Lógica de negocio
+#! Lógica de negocio
 def es_aprobado(promedio, notas):
     return promedio > 6.0 and min(notas) >= 6
 
-#! Capa: Presentación
+#! Presentación
 def obtener_estado(aprobado): #se elige 'aprobado' pues sugiere que el parámetro recibido es booleano
     return 'Aprobado' if aprobado else 'Reprobado'
 
-#! Capa: Controlador/Orquestación
+#! Controlador/Orquestación
 def main():
     n1 = validar_nota("Primera nota? ")
     n2 = validar_nota("Segunda nota? ")
