@@ -10,44 +10,67 @@ pizzas sería la mejor opción?
 Deciden analizar un programa rápido para comparar los precios de las pizzas.
 Desarrollar el algoritmo y el diagrama de flujo de dicho programa.
 """
+import math
+from decimal import Decimal
+PI = 3.14
 
 def valida_precio(mensaje):
-    pass
+    while True:
+        try:
+            precio = Decimal(input(mensaje))
+
+            if not math.isfinite(precio) or precio < 0:
+                print("Error! Ingrese un número válido.")
+                continue
+
+        except ValueError: #! Cuando se ejecuta esta línea??? → debug
+            print("Error! Ingrese un número válido.")
 
 def valida_medida(mensaje):
-    pass
+    while True:       
+        try:
+            medida = float(input(mensaje))
+            if not math.isfinite(medida) or medida < 0:
+                print("Error! Ingrese un número válido.")
 
-def calcula_area_circular():
-    pass
+        except ValueError:
+            print("Error! Ingrese un número válido.")
+            
 
-def calcula_area_cuadrada():
-    pass
+def calcula_area_circular(diametro):
+    return PI * (diametro * 0.5) ** 2
+
+def calcula_area_cuadrada(lado):
+    return lado ** 2
 
 def calcula_precio_cm2(area, precio):
     precio_cm2 = area * precio;
     return precio_cm2
 
-def mejor_opcion(precio_cm2_a, precio_cm2_b):
-    return precio_cm2_a > precio_cm2_b
+def mejor_opcion(precio_cm2_venecia, precio_cm2_vango):
+    return precio_cm2_venecia < precio_cm2_vango
 
-def mostrar_resultado():
-    pass 
+def mostrar_resultado(mejor_opcion):
+    return 'Pizza Venecia' if mejor_opcion else 'Pizza Vango'
+
 
 #! Controlador
 def main():
-    venecia_precio = valida_precio("Precio pizza Venecia: ")
-    venecia_medida = valida_medida("Medida pizz Venecia: ")
-    vango_precio = valida_precio("Precio pizza VanGo: ")
-    vango_medida = valida_medida("Diametro pizza VanGo: ")
-    venecia_area = calcula_area_cuadrada(venecia_medida)
-    vango_area = calcula_area_circular(vango_medida)
-    venecia_tupla = (venecia_area, venecia_precio)
-    vango_tupla = (vango_area, vango_precio)
-    venecia_precio_cm2 = calcula_precio_cm2(*venecia_tupla)
-    vango_precio_cm2 = calcula_precio_cm2(*vango_tupla)
-    mejor_opcion(venecia_precio_cm2, vango_precio_cm2)
+    precio_venecia = valida_precio("Precio pizza Venecia: ")
+    medida_venecia = valida_medida("Medida pizza Venecia: ")
+    precio_vango = valida_precio("Precio pizza VanGo: ")
+    medida_vango = valida_medida("Diametro pizza VanGo: ")
+    area_venecia = calcula_area_cuadrada(medida_venecia)
+    area_vango = calcula_area_circular(medida_vango)
+    tupla_venecia = (area_venecia, precio_venecia)
+    tuppla_vango = (area_vango, precio_vango)
+    precio_cm2_venecia = calcula_precio_cm2(*tupla_venecia)
+    precio_cm2_vango = calcula_precio_cm2(*tuppla_vango)
+    opcion = mejor_opcion(precio_cm2_venecia, precio_cm2_vango)
+    resultado = mostrar_resultado(opcion)
+    print(f'Precio por cm2: Venecia → S/{precio_cm2_venecia} | Vango → S/{precio_cm2_vango}')
+    print(f'La mejor opción de compra es {resultado}')
 
-
-
+main()
 
     
