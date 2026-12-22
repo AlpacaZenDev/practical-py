@@ -23,6 +23,8 @@ def valida_precio(mensaje):
                 print("Error! Ingrese un número válido.")
                 continue
 
+            return precio
+
         except ValueError: #! Cuando se ejecuta esta línea??? → debug
             print("Error! Ingrese un número válido.")
 
@@ -32,6 +34,8 @@ def valida_medida(mensaje):
             medida = float(input(mensaje))
             if not math.isfinite(medida) or medida < 0:
                 print("Error! Ingrese un número válido.")
+
+            return medida
 
         except ValueError:
             print("Error! Ingrese un número válido.")
@@ -44,7 +48,7 @@ def calcula_area_cuadrada(lado):
     return lado ** 2
 
 def calcula_precio_cm2(area, precio):
-    precio_cm2 = area * precio;
+    precio_cm2 = precio / area;
     return precio_cm2
 
 def mejor_opcion(precio_cm2_venecia, precio_cm2_vango):
@@ -68,7 +72,7 @@ def main():
     precio_cm2_vango = calcula_precio_cm2(*tuppla_vango)
     opcion = mejor_opcion(precio_cm2_venecia, precio_cm2_vango)
     resultado = mostrar_resultado(opcion)
-    print(f'Precio por cm2: Venecia → S/{precio_cm2_venecia} | Vango → S/{precio_cm2_vango}')
+    print(f'Precio por cm2: Venecia → S/{precio_cm2_venecia:.3f} | Vango → S/{precio_cm2_vango:.3f}')
     print(f'La mejor opción de compra es {resultado}')
 
 main()
